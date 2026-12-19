@@ -8,6 +8,9 @@
 {{- define "partials/inline/menu/walk.html" }}
   {{- $page := .page }}
   {{- range .menuEntries }}
+    {{- if or (not .URL) (and .Page .Page.IsSection (not .Page.RegularPagesRecursive)) }}
+      {{- continue }}
+    {{- end }}
     {{- $attrs := dict "href" .URL }}
     {{- if $page.IsMenuCurrent .Menu . }}
       {{- $attrs = merge $attrs (dict "class" "active" "aria-current" "page") }}

@@ -1,22 +1,17 @@
-<div role="navigation" aria-label="Main">
+<nav aria-label="Main">
   <div class="nav-left">
-    <a href="{{- absURL "" -}}" style="color: inherit;">{{- site.Title -}}</a>
+    <a href="{{ site.Home.RelPermalink }}" style="color: inherit;">{{- site.Title -}}</a>
   </div>
   <div class="nav-right">
-    <div style="position:absolute;width:0px;height:0px;">
-      <div id="nav-dropdown-menu" class="hidden" href="#">
-        {{- partial "menu.html" (dict "menuID" "main" "page" .) -}}
-      </div>
-    </div>
-    <a id="nav-dropdown-button" href="#">
+    <button type="button" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-links">
       {{- partial "svg/menu.svg" -}}
-    </a>
-    <div id="nav-menu">
+    </button>
+    <div id="main-links">
       {{- partial "menu.html" (dict "menuID" "main" "page" .) -}}
     </div>
-    <a id="theme-switcher" href="#">
+    <button type="button" id="theme-switcher" aria-label="Switch color theme">
       {{- partial "svg/sun.svg" -}}
       {{- partial "svg/moon.svg" -}}
-    </a>
+    </button>
   </div>
-</div>
+</nav>
