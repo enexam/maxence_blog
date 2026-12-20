@@ -5,7 +5,8 @@
     {{- end -}}
 
     <h1 class="margin-sm">{{- site.Data.rtwt.content.home.greetings -}}</h1>
-    <div class="dim" style="width:70%;margin:0 15%;">{{- site.Data.rtwt.content.home.text -}}
+    <div style="max-width:65ch;margin:0 auto;text-align:start;">
+      {{- site.Data.rtwt.content.home.text | markdownify -}}
     </div>
   </div>
 {{- end -}}

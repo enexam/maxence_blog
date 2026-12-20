@@ -1,11 +1,32 @@
+---
 home:
   image: 'images/pp.jpg'
-  greetings: "Hello, I'm Maxence!"
-  text: "Follow my work on signal processing and satellite telecommunications here."
+  greetings: "Hey, I'm Maxence!"
+  text: |-
+    This is where I write about the projects I work on in my spare time. You'll
+    find a fair bit of radio communications and signal processing around here,
+    alongside experiments with AI, things I run on my home servers, and the
+    occasional venture into music and video games.
+
+    A lot of these projects start with something I find frustrating. Sometimes
+    a piece of software *almost* does what I need. Sometimes a perfectly
+    ordinary task takes considerably more effort than it should. And sometimes
+    I just don't think I should need a subscription to use a metronome.
+
+    Naturally, I start wondering how I'd build it myself.
+
+    I enjoy figuring out what would make a genuinely good solution to a
+    problem. There's something especially satisfying about reaching the point
+    where I use something I've built simply because it's the best tool I have
+    for the job.
+
+    Here, I'll take you through my projects from the fairly rough ideas I
+    start out with to the finished result, spending quite a bit of time along
+    the way exploring the different approaches, the reasoning behind my design
+    choices and, occasionally, some rather intricate technical details.
 side:
   home:
-  - title: 'Socials'
-    content: '
-    - [LinkedIn](https://www.linkedin.com/in/maxencebeuselinck/)
-
-    - [Github](https://github.com/enexam)'
+    - title: 'Socials'
+      content: |-
+        - [LinkedIn](https://www.linkedin.com/in/maxencebeuselinck/)
+        - [Github](https://github.com/enexam)
