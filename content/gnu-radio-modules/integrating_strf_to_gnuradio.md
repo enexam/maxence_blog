@@ -8,7 +8,7 @@ tags:
     - TLE
     - doppler
 categories:
-    - GNU Radio modules
+    - Radio
 featured: false
 rtwt:
     sidePane: true

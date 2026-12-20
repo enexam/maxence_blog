@@ -7,7 +7,7 @@ tags:
     - 'SatNogs'
     - 'Raspberry Pi'
 categories:
-    - 'Ground station'
+    - Radio
 featured: false
 rtwt:
     sidePane: true

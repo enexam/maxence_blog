@@ -1,0 +1,16 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ $articles := .RegularPages }}
+  {{ range site.Sections.ByTitle }}
+    {{ $project := . }}
+    {{ with intersect $articles .RegularPagesRecursive }}
+      <h2><a href="{{ $project.RelPermalink }}">{{ $project.Title }}</a></h2>
+      <ul>
+        {{ range .ByDate.Reverse }}
+          <li><a href="{{ .RelPermalink }}">{{ partial "title.html" . }}</a></li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  {{ end }}
+{{ end }}

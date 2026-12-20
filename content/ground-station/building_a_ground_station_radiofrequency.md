@@ -8,7 +8,7 @@ tags:
     - 'UHF'
     - 'VHF'
 categories:
-    - 'Ground station'
+    - Radio
 featured: false
 rtwt:
     sidePane: true

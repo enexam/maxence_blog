@@ -2,11 +2,8 @@
 date: '{{ .Date }}'
 draft: true
 title: '{{ replace .File.ContentBaseName "-" " " | title }}'
-tags:
-    - tag1
-    - tag2
-categories:
-    - category1
+tags: []
+categories: [] # Choose one: Radio, AI, Infrastructure, Music, Games
 featured: false
 rtwt:
     sidePane: true
