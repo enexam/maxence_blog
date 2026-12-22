@@ -66,3 +66,12 @@ theme = 'rusty-typewriter'
     name = 'Games'
     pageRef = '/categories/games'
     weight = 6
+
+[outputFormats.SearchIndex]
+mediaType = "application/json"
+baseName = "searchindex"
+isPlainText = true
+notAlternative = true
+
+[outputs]
+home = ["HTML", "RSS", "SearchIndex"]

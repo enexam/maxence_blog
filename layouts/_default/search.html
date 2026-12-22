@@ -1,0 +1,15 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  <form id="search" role="search" data-index="{{ (site.Home.OutputFormats.Get "searchindex").RelPermalink }}">
+    <label for="query">{{ i18n "search_label" }}</label>
+    <input id="query" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  </form>
+  <p id="search-status" role="status"
+    data-single="{{ i18n "search_one" }}" data-many="{{ i18n "search_many" }}"
+    data-none="{{ i18n "search_none" }}" data-error="{{ i18n "search_error" }}"></p>
+  <noscript><p>{{ i18n "search_noscript" }}</p></noscript>
+  <ul id="search-results" class="recent-posts"></ul>
+  {{ with resources.Get "js/search/search.js" | js.Build (dict "minify" true) | fingerprint }}
+    <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+  {{ end }}
+{{ end }}

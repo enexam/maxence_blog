@@ -27,7 +27,7 @@
   position: relative;
 }
 
-.nav-right button {
+.nav-right button, .search-link {
   background: none;
   border: 0;
   padding: 11px;
@@ -35,10 +35,19 @@
   cursor: pointer;
 }
 
-.nav-right button svg {
+.nav-right button svg, .search-link svg {
   display: block;
   width: 22px;
   height: 22px;
+}
+
+.search-link svg {
+  margin: 0;
+  color: inherit;
+}
+
+.search-link[aria-current] {
+  color: var(--primary-color);
 }
 
 #menu-toggle {
@@ -80,4 +89,8 @@
   #main-links a {
     padding-inline: .5rem;
   }
+}
+
+@media (max-width: 24rem) {
+  .nav-right button, .search-link { padding-inline: 8px; }
 }

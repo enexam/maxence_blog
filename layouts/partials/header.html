@@ -9,6 +9,13 @@
     <div id="main-links">
       {{- partial "menu.html" (dict "menuID" "main" "page" .) -}}
     </div>
+    {{ if where site.RegularPages "Params.indexable" "ne" false }}
+      {{ with site.GetPage "/search" }}
+        <a class="search-link" href="{{ .RelPermalink }}" aria-label="{{ .Title }}"{{ if eq . $ }} aria-current="page"{{ end }}>
+          {{- partial "svg/search.svg" -}}
+        </a>
+      {{ end }}
+    {{ end }}
     <button type="button" id="theme-switcher" aria-label="Switch color theme">
       {{- partial "svg/sun.svg" -}}
       {{- partial "svg/moon.svg" -}}
