@@ -19,6 +19,8 @@ see_all: See all
 
 # Page
 breadcrumb_home: Home
+project_path: Project path
+also_in_project: Also in this project
 
 # SidePane for single pages
 details_words: words

@@ -1,16 +1,18 @@
-<!-- https://discourse.gohugo.io/t/generating-breadcrumbs-for-hugo/42059 -->
-<ol class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
-  {{- $data := newScratch }}
-  {{- range $index, $value := .Ancestors.Reverse }}
-    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-      {{- $data.Set "counter" $index }}
-      {{- $data.Add "counter" 1 }}
-      <a itemprop="item" href="{{ .Permalink }}">
-        {{- $sectionTitle := (partial "title.html" .) }}
-        <span itemprop="name">{{ cond (eq $index 0) (i18n "breadcrumb_home") $sectionTitle }}</span>
-      </a>
-      <meta itemprop="position" content='{{ $data.Get "counter" }}' />
-    </li>
-    <span>&nbsp»&nbsp</span>
-  {{- end }}
-</ol>
+{{ $path := .GetTerms "categories" }}
+{{ range .Ancestors.Reverse }}
+  {{ if .IsSection }}{{ $path = $path | append . }}{{ end }}
+{{ end }}
+{{ with $path }}
+  {{ $label := i18n "project_path" }}
+  <nav aria-label="{{ $label }}">
+    <ol class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+      {{ range $index, $page := . }}
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          {{ if $index }}<span aria-hidden="true">/</span>{{ end }}
+          <a itemprop="item" href="{{ .RelPermalink }}"><span itemprop="name">{{ .LinkTitle }}</span></a>
+          <meta itemprop="position" content="{{ add $index 1 }}">
+        </li>
+      {{ end }}
+    </ol>
+  </nav>
+{{ end }}

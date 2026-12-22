@@ -1,0 +1,3 @@
+{{ $date := .Date.Format "2006-01-02" }}
+<time datetime="{{ $date }}">{{ time.Format "2 January 2006" .Date }}</time>
+{{ if .Draft }}<span>WIP</span>{{ end }}

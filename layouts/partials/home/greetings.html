@@ -1,12 +1,13 @@
-{{- if site.Params.rtwt.home.showBio -}}
-  <div class="centered-container">
-    {{- if site.Params.rtwt.home.showAuthorImg -}}
-      <img style="border: var(--dim-color) 1px solid;border-radius:100%;" width="200px" src="{{- site.Data.rtwt.content.home.image | default "images/profile.jpg" -}}"/>
-    {{- end -}}
-
-    <h1 class="margin-sm">{{- site.Data.rtwt.content.home.greetings -}}</h1>
-    <div style="max-width:65ch;margin:0 auto;text-align:start;">
-      {{- site.Data.rtwt.content.home.text | markdownify -}}
+{{ $hasPosts := . }}
+{{ with site.Data.rtwt.content.home }}
+  <section id="about">
+    <div class="author">
+      {{ if site.Params.rtwt.home.showAuthorImg }}
+        <img src="{{ .image | relURL }}" width="74" height="74" alt="">
+      {{ end }}
+      {{ if $hasPosts }}<h2>{{ .greetings }}</h2>{{ else }}<h1>{{ .greetings }}</h1>{{ end }}
     </div>
-  </div>
-{{- end -}}
+    <div class="introduction">{{ .text | markdownify }}</div>
+    {{ partial "components/profiles.html" . }}
+  </section>
+{{ end }}

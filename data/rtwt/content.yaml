@@ -24,9 +24,8 @@ home:
     start out with to the finished result, spending quite a bit of time along
     the way exploring the different approaches, the reasoning behind my design
     choices and, occasionally, some rather intricate technical details.
-side:
-  home:
-    - title: 'Socials'
-      content: |-
-        - [LinkedIn](https://www.linkedin.com/in/maxencebeuselinck/)
-        - [Github](https://github.com/enexam)
+  profiles:
+    - name: LinkedIn
+      url: https://www.linkedin.com/in/maxencebeuselinck/
+    - name: GitHub
+      url: https://github.com/enexam
