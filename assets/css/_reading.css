@@ -257,3 +257,21 @@ footer#main-footer { margin-top: 2.5rem; }
   html { scroll-behavior: auto; }
   body, a { transition: none; }
 }
+
+#search label { display: block; margin-bottom: .5rem; }
+#search input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 54rem;
+  padding: .7rem .8rem;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+#search-status { min-height: 1.65em; color: var(--muted); }
+#search-results li { display: block; }
+#search-results .post-info { max-width: none; justify-content: flex-start; margin-top: .4rem; }
+#search-results p { max-width: 54rem; margin: .6rem 0 0; }
+mark { background: none; color: var(--primary-color); font-weight: 650; }

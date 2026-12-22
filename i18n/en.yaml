@@ -28,3 +28,11 @@ details_read_time: minutes
 side_table_of_contents: Table of contents
 side_attachments: Attachments
 side_related: Related
+
+# Search
+search_label: Search articles
+search_one: 1 article
+search_many: "%n articles"
+search_none: No articles match “%q”.
+search_error: Search didn’t load. Reload the page to try again.
+search_noscript: Search needs JavaScript.
