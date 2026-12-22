@@ -5,7 +5,22 @@
 }
 
 #main-header .nav-left {
-  font-size: clamp(1.25rem, 6vw, 1.5rem);
+  font-size: clamp(1rem, 4.9vw, 1.375rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+.nav-item a {
+  display: block;
+  padding: .25rem;
+  font-size: 1rem;
+  color: var(--body-text-color);
+}
+
+.nav-item a[aria-current] {
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 .nav-right {
@@ -15,7 +30,7 @@
 .nav-right button {
   background: none;
   border: 0;
-  padding: 8px;
+  padding: 11px;
   color: inherit;
   cursor: pointer;
 }
@@ -32,6 +47,11 @@
 
 #main-links {
   display: flex;
+}
+
+@media (min-width: 60rem) {
+  #main-header .nav-left { font-size: 1.5rem; }
+  .nav-item a { font-size: 1.125rem; }
 }
 
 @media (max-width: 768px) {
@@ -58,6 +78,6 @@
   }
 
   #main-links a {
-    display: block;
+    padding-inline: .5rem;
   }
 }

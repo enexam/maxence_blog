@@ -1,19 +1,37 @@
-{{- define "main" -}}
-  <div class="single-header">
-    {{- partial "components/breadcrumbs.html" . -}}
-    <h1>{{- partial "title.html" . -}}</h1>
-    {{- $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" -}}
-    {{- $dateHuman := .Date | time.Format ":date_long" -}}
-    <time class="dim" datetime="{{- $dateMachine -}}">{{- $dateHuman -}}</time>
-    {{- partial "components/tags.html" . -}}
-  </div>
-  <section class="page-section">
-    {{- .Content -}}
-  </section>
-{{- end -}}
-
-{{- define "side" -}}
-  <aside id="side-pane" class="{{- cond site.Params.rtwt.side.single.sidePaneSticky "side-sticky" "" -}}">
-    {{- partial "side/single.html" . -}} 
-  </aside>
-{{- end -}}
+{{ define "main" }}
+  <article>
+    <header>
+      {{ partial "components/breadcrumbs.html" . }}
+      <h1 class="article-title">
+        {{ range $i, $part := split .Title " - " }}{{ if $i }}<br><span> – </span>{{ end }}{{ $part }}{{ end }}
+      </h1>
+      <div class="post-info">{{ partial "components/date.html" . }}</div>
+    </header>
+    <div>
+      {{ partial "components/project_link.html" . }}
+      {{ if and site.Params.rtwt.side.single.showTableOfContents (.TableOfContents | plainify | strings.TrimSpace) }}
+        <details>
+          <summary>{{ i18n "side_table_of_contents" }}</summary>
+          {{ .TableOfContents }}
+        </details>
+      {{ end }}
+      <section class="page-section">{{ .Content }}</section>
+      {{ partial "components/tags.html" . }}
+      {{ if and .Resources site.Params.rtwt.side.single.showAttachments }}
+        <h2>{{ i18n "side_attachments" }}</h2>
+        <ul>
+          {{ range .Resources }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+        </ul>
+      {{ end }}
+    </div>
+    {{ with site.Data.rtwt.content.home }}
+      <footer class="author">
+        <img src="{{ .image | relURL }}" width="52" height="52" alt="">
+        <div>
+          <a class="author-name" href="{{ site.Home.RelPermalink }}#about">{{ site.Title }}</a>
+          {{ partial "components/profiles.html" . }}
+        </div>
+      </footer>
+    {{ end }}
+  </article>
+{{ end }}

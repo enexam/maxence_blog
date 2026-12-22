@@ -1,0 +1,259 @@
+/* Keep a single reading column until there is room for the author beside it. */
+:root {
+  min-width: 0;
+  --font-family-main: system-ui, sans-serif;
+  --font-family-content: var(--font-family-main);
+  --font-family-summary: var(--font-family-main);
+  --font-weight-content: 400;
+  --font-weight-summary: 400;
+  --quote-text-color: var(--muted);
+}
+
+:root:not([color-scheme]), :root[color-scheme='light'] {
+  color-scheme: light;
+  --body-text-color: #28241f;
+  --body-background-color: #fbf9f4;
+  --primary-color: #993b2b;
+  --muted: #635e56;
+  --dim-color: #dcd6cc;
+}
+
+:root[color-scheme='dark'] {
+  color-scheme: dark;
+  --body-text-color: #f5f0e9;
+  --body-background-color: #22201e;
+  --primary-color: #ff9a89;
+  --muted: #c3bbb2;
+  --dim-color: #514a43;
+}
+
+div#container {
+  max-width: clamp(44rem, 76vw, 55rem);
+  padding: 0 clamp(1rem, 5vw, 1.5rem) 2rem;
+  overflow-wrap: anywhere;
+}
+
+header#main-header {
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+  padding-block: clamp(.5rem, 1.5vw, .875rem);
+}
+
+div#main-pane {
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+  padding: 0;
+}
+
+main {
+  font-size: clamp(1.0625rem, 2vw, 1.125rem);
+  line-height: 1.65;
+}
+
+main :is(h1, h2, h3, h4, h5, h6) {
+  overflow: visible;
+  line-height: 1.22;
+  letter-spacing: -.025em;
+}
+
+main h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+a:hover, a:focus-visible {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
+.recent-posts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.recent-posts li {
+  padding-block: 1rem;
+  line-height: 1.35;
+}
+
+.recent-posts li:first-child { padding-top: 0; }
+.recent-posts li + li { border-top: 1px solid var(--dim-color); }
+
+.post-title {
+  font-size: clamp(1.1875rem, 3vw, 1.375rem);
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+.post-info, .project-link, .profiles, .breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .75rem;
+  color: var(--muted);
+  font-size: .9375rem;
+}
+
+.post-info { margin-top: .5rem; }
+.post-info a { color: inherit; }
+
+.recent-posts + #about, footer.author {
+  border-top: 1px solid var(--dim-color);
+  margin-top: 2rem;
+  padding-top: 2rem;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.author :is(h1, h2) {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 1.875rem);
+}
+
+main#main-content .author img {
+  margin: 0;
+  flex: none;
+  border-radius: 50%;
+}
+
+.author-name {
+  font-weight: 650;
+  color: inherit;
+}
+
+.profiles { gap: .25rem 1.25rem; }
+.profiles a { padding-block: .375rem; text-decoration: underline; }
+
+.breadcrumbs li + li span[aria-hidden] { margin-right: .75rem; }
+main .article-title {
+  margin: 1.25rem 0 1rem;
+  font-size: clamp(1.5rem, 7vw, 2.25rem);
+  text-wrap: balance;
+}
+.article-title span { display: none; }
+
+.project-link {
+  margin-top: 1.25rem;
+  justify-content: space-between;
+  align-items: center;
+  border-block: 1px solid var(--dim-color);
+  padding-block: .5rem;
+}
+
+.project-link a {
+  padding-block: .35rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.page-section, article details { margin-top: 2rem; }
+article summary { cursor: pointer; }
+.page-section h1 { font-size: 1.375rem; }
+.list-group-summary { text-align: start; }
+.term-container { gap: .5rem; overflow: visible; }
+.term-container .tag { padding: .15rem 0; border: 0; font-size: 1rem; }
+footer#main-footer { margin-top: 2.5rem; }
+.footer { font-size: .9375rem; }
+
+@media (min-width: 60rem) {
+  main {
+    font-size: clamp(1.125rem, 1rem + .24vw, 1.3125rem);
+    line-height: 1.6;
+  }
+
+  main h1, main .article-title { font-size: clamp(2.25rem, 2.1vw, 2.625rem); }
+  .post-title { font-size: clamp(1.375rem, 1.35vw, 1.625rem); }
+  .post-info, .breadcrumbs, .profiles, .project-link, .project-link a { font-size: 1.0625rem; }
+}
+
+@media (min-width: 68rem) {
+  div#container {
+    max-width: min(82vw, 84rem);
+    --prose-width: min(69%, 54rem);
+  }
+
+  .recent-posts li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2rem;
+    padding-block: 1.55rem;
+  }
+
+  .recent-posts .post-info {
+    margin: 0;
+    max-width: 46%;
+    justify-content: flex-end;
+    font-size: 1rem;
+  }
+
+  .recent-posts .post-info a {
+    text-decoration: underline;
+    text-decoration-color: var(--dim-color);
+  }
+
+  .recent-posts .post-info time { white-space: nowrap; }
+  .list-group-summary { max-width: 54rem; }
+
+  #about, article {
+    display: grid;
+    align-items: start;
+    column-gap: 5%;
+  }
+
+  #about {
+    grid-template-columns: minmax(0, 1fr) var(--prose-width);
+    grid-template-rows: auto 1fr;
+  }
+
+  .recent-posts + #about { padding-top: 2.8rem; margin-top: 1.45rem; }
+  .introduction { grid-column: 2; grid-row: 1 / 3; }
+  .introduction p { margin: 0 0 1em; }
+  .author { flex-direction: column; align-items: flex-start; }
+  #about .author { gap: 1.4rem; }
+  #about .author img { width: clamp(7.5rem, 9vw, 10rem); height: auto; }
+  #about .author :is(h1, h2) { font-size: clamp(1.6rem, 1.95vw, 2.1rem); }
+  #about .profiles { margin-top: .7rem; }
+
+  article {
+    grid-template-columns: var(--prose-width) minmax(0, 1fr);
+    column-gap: 6%;
+  }
+
+  article > header { grid-column: 1 / -1; }
+  .article-title br { display: none; }
+  .article-title span { display: inline; color: var(--muted); font-weight: 400; }
+  article .term-container .tag { font-size: 1.0625rem; }
+
+  footer.author {
+    border-top: 0;
+    border-inline-start: 1px solid var(--dim-color);
+    margin-top: 1.25rem;
+    padding: 0 0 0 2.25rem;
+    gap: .8rem;
+  }
+
+  footer.author img { width: 5.5rem; height: auto; }
+  footer.author .profiles { margin-top: .25rem; }
+}
+
+@media (max-width: 24rem) {
+  .author { gap: .75rem; }
+  .post-info { column-gap: .5rem; }
+  .project-link { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body, a { transition: none; }
+}

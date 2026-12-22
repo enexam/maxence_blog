@@ -1,10 +1,14 @@
-{{- $bundle := resources.Match "css/_*.css" | resources.Concat "css/bundle.css" -}}
-{{- range (resources.Match "css/[!_]*.css" | append $bundle) }}
-  {{- if eq hugo.Environment "development" }}
-    <link rel="stylesheet" href="{{ .RelPermalink }}">
-  {{- else }}
-    {{- with . | minify | fingerprint }}
-      <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
-    {{- end }}
+{{/* Hugo discovers project assets first. Apply site styles after the theme instead. */}}
+{{- $styles := slice "root" "_sane" "_common" "_components" "_main" "_navigation" "_reading" -}}
+{{- $files := slice -}}
+{{- range $styles -}}
+  {{- $files = $files | append (resources.Get (printf "css/%s.css" .)) -}}
+{{- end -}}
+{{- $bundle := $files | resources.Concat "css/bundle.css" -}}
+{{- if eq hugo.Environment "development" }}
+  <link rel="stylesheet" href="{{ $bundle.RelPermalink }}">
+{{- else }}
+  {{- with $bundle | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
   {{- end }}
 {{- end }}

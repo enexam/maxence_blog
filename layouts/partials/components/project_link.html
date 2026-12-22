@@ -1,0 +1,18 @@
+{{ $project := .CurrentSection }}
+{{ if $project.IsSection }}
+  {{ $others := where $project.RegularPages "RelPermalink" "ne" .RelPermalink }}
+  {{ with where $others "Params.indexable" "ne" false }}
+    {{/* Link straight to a single companion. Larger projects already have an index. */}}
+    {{ $target := $project }}
+    {{ $label := $project.LinkTitle }}
+    {{ if eq (len .) 1 }}
+      {{ $target = index . 0 }}
+      {{ $prefix := printf "%s - " (index (split $.Title " - ") 0) }}
+      {{ $label = strings.TrimPrefix $prefix $target.LinkTitle }}
+    {{ end }}
+    <div class="project-link">
+      <span>{{ i18n "also_in_project" }}</span>
+      <a href="{{ $target.RelPermalink }}">{{ $label }} <span aria-hidden="true">→</span></a>
+    </div>
+  {{ end }}
+{{ end }}
