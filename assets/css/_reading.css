@@ -275,3 +275,9 @@ footer#main-footer { margin-top: 2.5rem; }
 #search-results .post-info { max-width: none; justify-content: flex-start; margin-top: .4rem; }
 #search-results p { max-width: 54rem; margin: .6rem 0 0; }
 mark { background: none; color: var(--primary-color); font-weight: 650; }
+
+figure { margin: 2rem 0; }
+main#main-content figure img { display: block; height: auto; margin: 0; }
+figcaption { margin-top: .6rem; color: var(--muted); font-size: .9375rem; line-height: 1.45; }
+.diagram pre { margin: 0; overflow-x: auto; }
+.diagram svg { display: block; margin: 0; height: auto; }

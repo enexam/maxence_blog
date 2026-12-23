@@ -17,10 +17,11 @@
       {{ end }}
       <section class="page-section">{{ .Content }}</section>
       {{ partial "components/tags.html" . }}
-      {{ if and .Resources site.Params.rtwt.side.single.showAttachments }}
+      {{ $files := where .Resources "ResourceType" "ne" "image" }}
+      {{ if and $files site.Params.rtwt.side.single.showAttachments }}
         <h2>{{ i18n "side_attachments" }}</h2>
         <ul>
-          {{ range .Resources }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+          {{ range $files }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
         </ul>
       {{ end }}
     </div>

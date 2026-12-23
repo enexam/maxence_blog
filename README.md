@@ -31,3 +31,21 @@ Run these steps on the Linux desktop. Start in the Project Studio folder for the
    ```
 
 If a check fails, report the step, the terminal output and the affected URL in the Studio task.
+
+## Add pictures and diagrams to an article
+
+Put `index.md` and its pictures in one folder, such as `content/ground-station/my-article/`.
+
+````markdown
+![Description for readers who cannot see the picture](antenna.jpg "Optional caption")
+
+```mermaid {caption="Optional caption"}
+flowchart LR
+  Antenna --> Receiver
+```
+````
+
+- Hugo publishes resized copies without camera metadata. PNG copies are lossless PNG, which suits screenshots. JPEG and WebP copies are WebP at quality 95, which suits photos. A click opens the full-size copy. Hugo publishes other formats unchanged.
+- The production build fails when a picture is missing from the folder.
+- This repository is public. Remove private metadata from a picture before you commit it.
+- `static/js/mermaid.js` draws the diagrams with the copy of Mermaid in `static/vendor/`. To update it, replace that folder with `dist/mermaid.esm.min.mjs`, `dist/chunks/mermaid.esm.min/` without the `.map` files, and `LICENSE` from the npm package. Then change the version in the import path.
