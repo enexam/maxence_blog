@@ -1,0 +1,49 @@
+{{- /* ![alt](picture.jpg "Caption"). Pictures come from the article folder. */ -}}
+{{- $src := .Destination | safeURL -}}
+{{- $large := "" -}}
+{{- $srcset := slice -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+{{- if not (urls.Parse .Destination).IsAbs -}}
+  {{- with .Page.Resources.Get .Destination -}}
+    {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
+      {{- /* Screenshots stay lossless. Rotate and resize in one step: each extra step compresses a photo again. */ -}}
+      {{- $picture := . -}}
+      {{- $format := cond (eq .MediaType.SubType "png") "png" "webp" -}}
+      {{- $full := .Filter images.AutoOrient (images.Process $format) -}}
+      {{- $width = $full.Width -}}
+      {{- $height = $full.Height -}}
+      {{- /* 864 px is the text column on a wide screen. 1728 px serves high-density screens. */ -}}
+      {{- range slice 480 864 1200 1728 -}}
+        {{- if lt . $width -}}
+          {{- $small := $picture.Filter images.AutoOrient (images.Process (printf "resize %dx %s" . $format)) -}}
+          {{- $srcset = $srcset | append (printf "%s %dw" $small.RelPermalink .) -}}
+          {{- $src = $small.RelPermalink -}}
+        {{- end -}}
+      {{- end -}}
+      {{- with $srcset }}{{ $large = $full.RelPermalink }}{{ end -}}
+      {{- if le $width 1728 -}}
+        {{- $srcset = $srcset | append (printf "%s %dw" $full.RelPermalink $width) -}}
+        {{- $src = $full.RelPermalink -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $src = .RelPermalink -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $message := printf "Image %q is not in the folder of %q" .Destination .Page.Path -}}
+    {{- if hugo.IsServer }}{{ warnf "%s" $message }}{{ else }}{{ errorf "%s" $message }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- define "_partials/picture.html" -}}
+  <img src="{{ .src }}" alt="{{ .alt }}"
+    {{- if .width }} width="{{ .width }}" height="{{ .height }}"{{ end -}}
+    {{- if gt (len .srcset) 1 }} srcset="{{ delimit .srcset ", " }}" sizes="(min-width: 68rem) min(57vw, 54rem), min(100vw, 55rem)"{{ end }} loading="lazy">
+{{- end -}}
+{{- $img := partial "picture.html" (dict "src" $src "alt" .PlainText "width" $width "height" $height "srcset" $srcset) -}}
+{{- if .IsBlock -}}
+<figure>
+  {{- with $large }}<a href="{{ . }}">{{ $img }}</a>{{ else }}{{ $img }}{{ end -}}
+  {{ with .Title }}<figcaption>{{ $.Page.RenderString . }}</figcaption>{{ end }}</figure>
+{{- else -}}
+{{- $img -}}
+{{- end -}}

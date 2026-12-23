@@ -7,6 +7,20 @@ theme = 'rusty-typewriter'
     [caches.images]
         dir = ':cacheDir/images'
 
+[imaging]
+  # The defaults (75, box) make pictures look compressed and jagged.
+  quality = 95
+  resampleFilter = 'Lanczos'
+
+[markup.goldmark.parser]
+  # Lets the image hook wrap a picture on its own line in a figure.
+  wrapStandAloneImageWithinParagraph = false
+
+[[cascade]]
+  # Publish only the resized pictures. Originals can hold camera metadata.
+  [cascade.build]
+    publishResources = false
+
 [rusty_typewriter]
  [params.rtwt]
   sidePane = true

@@ -22,5 +22,8 @@
       {{- end -}}
     </div>
   </div>
+  {{- if .Store.Get "hasMermaid" }}
+    <script type="module" src="{{ "js/mermaid.js" | relURL }}"></script>
+  {{- end }}
 </body>
 </html>

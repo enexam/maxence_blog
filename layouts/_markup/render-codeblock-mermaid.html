@@ -1,0 +1,5 @@
+{{- .Page.Store.Set "hasMermaid" true -}}
+<figure class="diagram">
+  <pre class="mermaid">{{ .Inner }}</pre>
+  {{- with .Attributes.caption }}<figcaption>{{ $.Page.RenderString . }}</figcaption>{{ end }}
+</figure>

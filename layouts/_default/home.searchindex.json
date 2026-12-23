@@ -8,6 +8,6 @@
     "project" $project
     "date" (time.Format "2 January 2006" .Date)
     "tags" (.Params.tags | default slice)
-    "text" (.Plain | htmlUnescape | strings.TrimSpace)) -}}
+    "text" (.Content | replaceRE `(?s)<pre class="?mermaid"?>.*?</pre>` "" | plainify | htmlUnescape | strings.TrimSpace)) -}}
 {{- end -}}
 {{- $items | jsonify -}}
